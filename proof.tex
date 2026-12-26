@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Exchange between two giant atoms with high-order decay zeros},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}QUANTUM OPTICS \quad / \quad GIANT ATOMS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+{\huge\bfseries\color{ink}Exchange between two giant atoms with high-order decay zeros\par}
+{\large\color{green}How much can independent coupling profiles buy?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad A lattice of connection points}
+Use the reciprocal Markov waveguide model in Kockum, Johansson and Nori \cite{K}, Eq.~(2). Two resonant two-level emitters A and B couple at sites $2j$ and $2j+1$, respectively, $0\le j\le 2m$, for a positive integer $m$. The phase per site is $\phi$ with carrier value $\pi/2$. The individual bare rates are $\gamma p_j^2,\gamma q_j^2$, where $\gamma>0$ and $p,q$ are probability vectors. Thus each emitter has a fixed sum of coupling amplitudes, or equivalently a fixed maximum in-phase decay rate. Zero weights omit contacts.
+
+With $P(z)=\sum_j p_j z^j$ the radiative rate of A is $\gamma|P(\ee^{2\ii\phi})|^2$, and similarly for B. Require both rates to vanish to order at least $2m$ in the common phase error $\phi-\pi/2$. This is equivalent to requiring each profile to belong to
+\[
+ \mathcal A_m=\left\{p\ge0:\ \sum_j p_j=1,\quad
+ \sum_j(-1)^j p_j j^k=0\quad(0\le k<m)\right\}.
+\]
+Indeed $P$ must have a zero of order at least $m$ at $-1$. The collective decay also vanishes at the carrier. The coherent exchange rate $g$ there satisfies
+\[
+ \frac{2g}{\gamma}=J(p,q)=
+ \sum_{j,k}p_jq_k(-1)^{j+k}
+ \begin{cases}1&j\le k,\\-1&j>k,\end{cases}
+\]
+by summing $\sin(|2j-2k-1|\pi/2)$ over contact pairs.
+
+\textbf{Open problem.} Determine the sharp limiting exchange
+\[
+ \boxed{\displaystyle U=\lim_{m\to\infty}\ \max_{p,q\in\mathcal A_m}|J(p,q)|.}
+\]
+We prove existence and give an infinite-lattice reduction. The challenge is to evaluate its sharp constant, for instance by identifying optimal profiles and proving global optimality.
+
+The question concerns the phase response of the effective model. For each finite array one can take weak coupling before increasing its length. We assume negligible propagation time on the relaxation scale and compensate any residual local frequency shifts. No uniform Markov approximation at fixed rate for unbounded array length, or fixed bandwidth of suppressed decay, is claimed.
+\page{2 \quad Results for review}
+Identical profiles give $J(p,p)=\sum p_j^2$ by cancellation. A familiar feasible example is $P(z)=((1+z)/2)^m$, with exchange $\binom{2m}{m}/4^m$ tending to zero. Allowing the full aperture changes that conclusion.
+
+\subt{Partial theorem}
+Write $\beta=2\pi/3$. Let $\B$ consist of probability sequences $p$ on $\Z$ for which
+\[
+ \widehat p(\theta)=\sum_{j\in\Z}p_j\ee^{\ii j\theta}=0
+ \qquad(\beta\le|\theta|\le\pi).
+\]
+Use the same absolutely convergent double sum for $J$ on this lattice. Then
+\begin{align*}
+ \lim_{m\to\infty}\max_{p\in\mathcal A_m}J(p,p)
+ &=\sup_{p\in\B}\sum_jp_j^2=C_0=\frac{4-3\sqrt3/\pi}{9},\\
+ U&=\sup_{p,q\in\B}|J(p,q)|,\qquad
+ 0.26415<U\le\tfrac53 C_0<0.43445 .
+\end{align*}
+In particular $C_0=0.2606681\ldots<U$. Separately addressing the two sets of contacts gives a strict asymptotic benefit. At finite order, for example, $m=2$ gives $13/32$ for identical profiles and $7/16$ for independent ones.
+
+\subt{Why a band appears}
+The alternating moment constraints exclude low polynomial degrees. Near the center, the difference operator diagonal in those degrees has a local Fourier multiplier proportional to $\cos^2(\theta/2)$ after alternating signs. The surviving band can only shrink off center.
+
+A local limit by itself need not preserve a long-range interaction. We bound an alternating partial sum in $\ell^2$ to control the contribution of dispersed contacts. In the converse direction we construct finite designs with exactly the required zeros. A polynomial projection has small tails but can create negative weights. An additional positive polynomial fixes those weights without losing any of the prescribed order.
+
+The remaining sharp inequality for identical profiles uses three residue classes. The Fourier gap determines the third class from the first two. Near a putative maximum the two largest concentrations must be neighbors, which constrains all remaining weights.
+\page{3 \quad Local limits of dark arrays}
+Put $N=2m$ and view arrays as zero off $[0,N]$. Define $w_j=(j+1)(N-j)$ on the edges, with $w_{-1}=w_N=0$. Consider the self-adjoint operator
+\[
+ (Lf)_j=w_j(f_j-f_{j+1})+w_{j-1}(f_j-f_{j-1}).
+\]
+Expansion on monomials shows that $L$ preserves degrees up to $k$ with leading multiplier $k(k+1)$ on degree $k$. Hence the orthogonal polynomials for counting measure diagonalize $L$. Write $D_{jj}=(-1)^j$ and $A=DLD/N^2$. Every admissible $p$ is supported spectrally on eigenvalues at least $m(m+1)/N^2>1/4$ of $A$.
+
+Suppose the translates $p_{h_N+j}$ converge coordinatewise to $u_j$, where $h_N/N\to t\in[0,1]$. Then $u\ge0$ and $\sum u_j\le1$. Extend $A$ by zero off the array and translate it by the same centers. The operators are uniformly bounded and converge on finitely supported tests to the convolution with symbol
+\[
+ \sigma_t(\theta)=4t(1-t)\cos^2(\theta/2).
+\]
+This holds at the endpoints too since the local entries then vanish. For any continuous function $\psi$ vanishing on $[1/4,\infty)$, polynomial approximation on a common compact spectral interval gives strong convergence of $\psi(A)$ on those tests. Pair against the translated arrays, which converge weakly in $\ell^2$ by bounded norms. Since $\psi(A)p=0$, it follows that $\psi(\sigma_t)\widehat u=0$. Thus $\widehat u$ vanishes for $|\theta|>\beta$, and by continuity also at the endpoints. Every nonzero local limit belongs to $\B$ after normalization.
+
+\subt{The long-range sum}
+Set $s_k(p)=\sum_{j\le k}(-1)^{k-j}p_j$. It vanishes beyond the array by the zeroth moment. We have $s_k+s_{k-1}=p_k$ and $J(p,q)=2\sum_k s_k(p)q_k$. To control $s$, solve $Lf=Dp$ orthogonally to constants. Summing the equation gives $w_k(f_k-f_{k+1})=(-1)^k s_k$ for $0\le k<N$. Consequently
+\[
+ \sum_{k=0}^{N-1}\frac{s_k^2}{w_k}
+ =\langle f,Lf\rangle\le\frac{\|p\|_2^2}{m(m+1)},\qquad
+ \|s\|_2\le\frac{N+1}{2\sqrt{m(m+1)}}\|p\|_2.
+\]
+Every translated limit of $s$ is therefore the unique $\ell^2$ solution of the same recurrence driven by $u$. This is $s(u)$, since the alternating sum from the left tends to zero there and any two solutions differ by a multiple of $(-1)^k$.
+\page{4 \quad Passing to separated groups}
+For $\B$ the formula $J(p,q)=2\sum s_k(p)q_k$ still holds, since $\widehat p(\pi)=0$. Take maximizing finite pairs along a subsequence attaining the upper limit. Fix $\epsilon>0$ and mark all indices where $q_k\ge\epsilon$. There are at most $1/\epsilon$ marks. Pass to a subsequence with fixed count. For each pair of marks their distance is now either fixed or tends to infinity, after further subselection.
+
+Group marks at bounded distance and take one center from each group. Extract coordinatewise limits $u^i,v^i$ of $p,q$ there, with convergent scaled center positions, and extract the $s$ limits as on page 3. With $a_i=\sum_j u^i_j$, $b_i=\sum_j v^i_j$ we have
+\[
+ \sum_i a_i\le1,\qquad \sum_i b_i\le1
+\]
+by disjointness of all fixed-radius windows for sufficiently large arrays.
+
+Choose a fixed window radius large enough to include all marks around their group centers. Outside the windows $\sum q_k^2\le\epsilon$ and the absolute omitted exchange is at most $4\sqrt\epsilon$ by page 3. Take the subsequential limit on the windows, then let their radius tend to infinity. The resulting sum is bounded by
+\[
+ \sum_i|J(u^i,v^i)|\le \sum_i a_i b_i\ \sup_{p,q\in\B}|J(p,q)|
+ \le\sup_{p,q\in\B}|J(p,q)|.
+\]
+Letting $\epsilon$ go to zero proves the upper limit bound. The same argument for identical arrays keeps $u^i=v^i$ and gives the corresponding diagonal bound.
+
+\subt{A first bound for independent profiles}
+On the allowed band the multiplier for $2s$ is $2/(1+\ee^{\ii\theta})$. Its magnitude is $\sec(\theta/2)$, at most $1+\tfrac23(1-\cos\theta)$ by the chord bound for $\sqrt{2/(1+x)}$ on $[-1/2,1]$. Thus with normalized circle measure $\dd\mu=\dd\theta/(2\pi)$,
+\[
+ \int_{-\beta}^{\beta}\sec(\theta/2)|\widehat p(\theta)|^2\dd\mu
+ \le\tfrac53\sum_j p_j^2-\tfrac23\sum_j p_jp_{j+1}\le\tfrac53\sum_jp_j^2 .
+\]
+Cauchy--Schwarz with this weight therefore gives the upper bound in terms of the diagonal optimum.
+\page{5 \quad Moving the spectrum inside the band}
+For the converse it suffices to approximate any $p\in\B$ in $\ell^1$ by admissible finite arrays centered at $m$. Both profiles can be approximated with the same center, and $J$ is continuous in these norms since all entries of its kernel are bounded by one.
+
+First we can assume a strict spectral margin, meaning $\widehat p=0$ outside $[-\beta',\beta']$ for some $\beta'<\beta$. Here are the details of that approximation. Use the norm $\|f\|_A$ of absolute summability of Fourier coefficients on the circle. Take a smooth real even function $\chi$ on the line equal to one on $[-1,1]$ and supported in $[-2,2]$. For $b=\pm\beta$ periodize $\chi((\theta-b)/\delta)$ as $\chi_{b,\delta}$. Then
+\[
+ \|\chi_{b,\delta}\|_A=O(1),\qquad
+ \|(\ee^{\ii k\theta}-\ee^{\ii kb})\chi_{b,\delta}\|_A=O_k(\delta).
+\]
+Indeed, the coefficients in the first estimate have the form $\delta\ee^{-\ii jb} H(j\delta)$ with $H$ rapidly decreasing along with its derivatives. The second uses the difference of two such samples $k\delta$ apart. Approximate $\widehat p$ by a finite Fourier sum in this norm and subtract its value at $b$, using $\widehat p(b)=0$. The two estimates and the product inequality give
+\[
+ \|\widehat p\,\chi_{b,\delta}\|_A\longrightarrow0 .
+\]
+Multiplying $\widehat p$ by $1-\chi_{\beta,\delta}-\chi_{-\beta,\delta}$ thus gives a real coefficient sequence $y$ approaching $p$ in $\ell^1$ with a strict margin.
+
+\subt{Restoring positivity on the infinite lattice}
+Take a fixed nonnegative summable sequence $v$ with $v_0=1$ and Fourier support in $[-\beta/2,\beta/2]$. For example take
+\[
+ v_j=\left(\frac{\sin(\beta j/4)}{\beta j/4}\right)^2 ,
+\]
+with the continuous value at zero. The support follows by convolving two interval indicators in frequency. Add $v*y_-$ to $y$, where $(y_-)_j=\max(-y_j,0)$. This gives nonnegative coefficients and adds norm at most $\|v\|_1\|y-p\|_1$. Normalize by the sum. We have obtained probability sequences with a strict spectral margin converging to the original one.
+\page{6 \quad A polynomial construction at finite order}
+Fix a sequence with such a margin. Write $B_j=2^{-N}\binom Nj$, $N=2m$. Every nonzero nonnegative array of the form
+\[
+ B_j H(j),\quad 0\le j\le N,\qquad \deg H\le m
+\]
+is admissible after normalization, by the vanishing $N$th difference of polynomials of degree $<N$ after multiplying $H$ by any monomial of degree $<m$.
+
+We use the normalized Krawtchouk polynomials $K_k$ for $B$. For independent fair signs $Y_i=\pm1$ let $j$ count the positive ones, so $\sum_i Y_i=2j-N$. Set
+\[
+ K_k(j)=\binom Nk^{-1/2}\sum_{|S|=k}\prod_{i\in S}Y_i .
+\]
+These are orthonormal by independence. They have degree $k$ by the generating product $(1+z)^j(1-z)^{N-j}$, or from the recurrence
+\[
+ (2j-N)K_k=\sqrt{(k+1)(N-k)}\,K_{k+1}
+              +\sqrt{k(N-k+1)}\,K_{k-1},
+\]
+obtained by adding or removing one index. Terms outside the degree range are omitted.
+
+\subt{Approximating half a phase}
+For $|\theta|\le\beta'$ expand $f_\theta(j)=\ee^{-\ii\theta(j-m)/2}$ as the product of $\cos(\theta/4)-\ii Y_i\sin(\theta/4)$. Its coefficients in this basis have squared moduli
+\[
+ \binom Nk\sin^{2k}(\theta/4)\cos^{2(N-k)}(\theta/4).
+\]
+Choose fixed numbers
+\[
+ \sin^2(\beta'/4)<u_0<u_1<u_2<1/4 .
+\]
+Let $d_i=\lfloor Nu_i\rfloor$ and $d=\lfloor N/4\rfloor$. Truncation at $d_0$ gives a polynomial $F_\theta$ with
+\[
+ \sum_j B_j|F_\theta(j)-f_\theta(j)|^2\le C\ee^{-cN}
+\]
+uniformly by the binomial tail bound. Here and below $c,C>0$ may change with each estimate and depend on the margin. With normalized circle measure define
+\[
+ H(j)=\int_{-\beta'}^{\beta'}\widehat p(\theta) F_\theta(j)^2\dd\mu .
+\]
+This is a real polynomial of degree at most $2d_0$ by conjugate symmetry. Fourier inversion and Cauchy--Schwarz give $\sum_j B_j|H(j)-p_{j-m}|\le C\ee^{-cN}$. A relative estimate is still needed to ensure positivity near the edges.
+\page{7 \quad A correction that preserves all moments}
+Define $W_l(j)=\sum_{k=0}^l K_k(j)^2$. It is the squared maximum of $|Q(j)|$ over polynomials of degree at most $l$ and norm one for $B$. In particular $B_j W_l(j)\le1$. We claim the uniform estimate
+\[
+ H(j)\ \ge\ -C\ee^{-cN}W_d(j).
+\]
+Put $b(u)=2\sqrt{u(1-u)}$ and $z_j=|2j-N|/N$.
+
+\subt{Interior, $z_j\le b(u_2)$}
+Take $t=j/N$. In the weighted norm for $B$ use the unit vector
+\[
+ R_t(i)=(\sqrt{2t})^i(\sqrt{2(1-t)})^{N-i}.
+\]
+Its squared norm density is binomial with parameter $t$. Expanding each sign factor of this product as a constant plus a multiple of $Y_i$ gives squared degree coefficients binomial with parameter $\tfrac12-\sqrt{t(1-t)}\le u_2$. Thus projection onto degrees through $d$ loses exponentially small norm. At its mode $j$ the original squared norm density is at least $1/(N+1)$. Since weighted pointwise error is bounded by the norm error, $B_j W_d(j)\ge1/[4(N+1)]$ for large $N$. Now $p_{j-m}\ge0$ and the weighted error on page 6 gives the claim.
+
+\subt{Exterior, $z_j>b(u_2)$}
+Write $X(i)=(2i-N)/N$. On polynomials of degree below $d_1$, multiplication by $X$ has norm at most $b(u_1)+O(1/N)$, by bounding each of the two shifts in the recurrence on page 6. For a unit polynomial $Q$ of degree at most $d_0$, apply this $d_1-d_0$ times. Evaluation at $j$ yields
+\[
+ z_j^{d_1-d_0}|Q(j)|\le\sqrt{W_d(j)}
+ \left(b(u_1)+O(1/N)\right)^{d_1-d_0}.
+\]
+Hence $W_{d_0}(j)\le C\ee^{-cN}W_d(j)$. This proves the claim because $\|F_\theta\|_{L^2(B)}\le1$ and $|\widehat p|\le1$.
+
+\subt{The finite design}
+Use $B_j[H(j)+C\ee^{-cN}W_d(j)]$ with constants as in the claim. The degree is at most $2d\le m$. The correction adds mass $C(d+1)\ee^{-cN}$. Divide first by $B_m\ge1/(N+1)$. Since $B_{m+k}/B_m\le1$ and tends to one for fixed $k$, dominated convergence and page 6 give $\ell^1$ convergence to $p$ in centered coordinates. Normalization preserves convergence. Together with pages 3--5 this proves both limit reductions.
+\page{8 \quad Three residue classes}
+On the missing frequency interval $I=[2\pi/3,4\pi/3]$ use the normalized measure $3\dd\mu$. Write $e_j(\theta)=\ee^{\ii j\theta}$. For each residue class modulo three the corresponding $e_j$ form an orthonormal basis on $I$. Between classes the inner products are
+\[
+ K(j-k)=\langle e_j,e_k\rangle_I,\quad
+ K(n)=(-1)^n\frac{\sin(\pi n/3)}{\pi n/3},\quad K(0)=1 .
+\]
+Set $A=3\sqrt3/(2\pi)$. For $n\equiv1,2$ modulo three the values are respectively $-A/n,A/n$.
+
+Every $p\in\B$ has mass $1/3$ in each class by $\widehat p(2\pi/3)=0$ and reality of $p$. Let $x,y,z$ be the three pieces of its Fourier sum on $I$. Each piece has squared norm equal to the sum of the squared coefficients in its class. They obey $x+y+z=0$.
+
+\subt{A family for both exchange problems}
+For $0\le t\le1/6$ prescribe $p^{(t)}$ by
+\[
+ p^{(t)}_0=1/3,\qquad p^{(t)}_1=(1-t)/3,\qquad p^{(t)}_{-2}=t/3,
+\]
+with all other entries in classes zero and one set to zero. Set the entries in class two by expanding $-x-y$ in that basis. For $j\equiv2$ this gives
+\[
+ p^{(t)}_j=-\tfrac13[K(j)+(1-t)K(j-1)+tK(j+2)]
+  =\frac{A}{3}\frac{(1-3t)j+2}{j(j-1)(j+2)} .
+\]
+These entries are nonnegative. For $j\le-4$ both numerator and denominator are nonpositive with denominator strictly negative. Check $j=-1$ and $j\ge2$ directly. They decay as $O(j^{-2})$, so the Fourier sum vanishes everywhere on $I$ by continuity. Its endpoint value forces the third mass to be $1/3$ and proves $p^{(t)}\in\B$.
+
+At $t=0$ Parseval on $I$ gives
+\[
+ \|p^{(0)}\|_2^2=\frac29+\frac19\|e_0+e_1\|_I^2
+ =\frac{4-2A}{9}=C_0.
+\]
+The pair $p^{(0)},p^{(1/6)}$ gives the strict improvement for the independent problem, certified on page 11.
+\page{9 \quad Large coefficients must be neighbors}
+Suppose $\|p\|_2^2\ge C_0$ in $\B$. Order the three classes by decreasing largest coefficient $M_i$, and write $d_i=1/3-M_i$, so $0\le d_1\le d_2\le d_3$. Put $t=d_1+d_2$. The loss relative to $1/3$ is at most
+\[
+ L=1/3-C_0<0.07267 .
+\]
+Each class contributes loss $1/9-\sum_{\rm class}p_j^2$ at least $d_i/3$ by bounding every coefficient by $M_i$. It also contributes at least $h(d_i)=2d_i/3-2d_i^2$ by putting all its remaining mass together. In particular $d_2\le3L/2<0.11$. For every $d\ge d_2$, $\max(d/3,h(d))\ge h(d_2)$ since $h$ increases to $1/6$ in its argument and $d/3$ suffices thereafter.
+
+Thus $L\ge h(d_1)+2h(d_2)\ge3h(t/2)=t-3t^2/2$. For the second step use concavity on $0\le d_1\le t/2$, where the endpoint $d_1=0$ gives $2h(t)\ge3h(t/2)$ for $t\le2/15$. To justify that range first, $3h(d_1)\le L$ gives $d_1<0.043$ and $2h(d_2)\le L$ gives $d_2<0.07$, using $d_i<0.11$ for these two indices. It follows that $t<0.084$.
+
+\subt{Excluding separated peaks}
+Take $x,y$ from the first two classes. If their largest entries are not neighbors, their mutual inner product factor $K$ is at least $-A/4$ by page 8. All other cross factors are at least $-A$. Consequently
+\begin{align*}
+ \|z\|_I^2=\|x+y\|_I^2
+ &\ge M_1^2+M_2^2-2A/9+(3A/2)M_1M_2\\
+ &\ge (2/3-t)^2/2-2A/9+(3A/2)(1/9-t/3).
+\end{align*}
+But the third class has loss at least $h(t/2)$, so $\|z\|_I^2\le1/9-h(t/2)$. The displayed lower bound exceeds this by
+\[
+ 1/9-A/18-(1/3+A/2)t>0
+\]
+for $0\le t\le0.084$. This contradiction forces the two peaks to be neighbors.
+\page{10 \quad The sharp identical-profile bound}
+Translate and reflect so the peaks are at 0 and 1, respectively. These operations preserve both band support and the diagonal objective. Relative to the candidate on page 8, write
+\[
+ x=e_0/3+u,\qquad y=e_1/3+v .
+\]
+Here $u$ moves mass $d_1$ from position zero to other positions in its class. Likewise $v$ moves mass $d_2$ from position one. The change in the first two squared norms together is at most
+\[
+ -2t/3+2(d_1^2+d_2^2).
+\]
+The third contribution changes by
+\[
+ \frac23\Re\langle e_0+e_1,u+v\rangle_I+\|u+v\|_I^2 .
+\]
+For a unit of mass moved from zero to $j\ne0$ in class zero, the inner product changes by $K(j-1)-(1-A)\le3A/2-1$. Here the largest positive cross factor is $A/2$. Reflection gives the same estimate for the other peak. Also $\|u\|_I\le\sqrt2 d_1$ and $\|v\|_I\le\sqrt2 d_2$. Adding gives
+\[
+ \|p\|_2^2-C_0\le -(4/3-A)t+4t^2 .
+\]
+This is negative for $0<t\le0.084$. Therefore $t=0$ and the third class is forced. The optimizer on the infinite lattice is unique up to translation and reflection.
+
+\subt{Finite benchmark method}
+The feasible set is a compact polytope. Both a convex squared norm and an absolute bilinear objective on two copies attain their maxima at vertices or pairs of vertices, by optimizing one argument at a time. A vertex uses at most $m+1$ sites since there are $m+1$ linear equalities. Fewer are impossible by Vandermonde independence for the moment constraints.
+
+For $m+1$ distinct sites $j_0<\cdots<j_m$ the unique signed moment null vector up to scale has entries $1/\prod_{b\ne a}(j_a-j_b)$ by Lagrange interpolation. Alternating site signs turn these into a positive solution precisely when all consecutive gaps are odd. Normalize the absolute values to sum one. Conversely the unique solution on any such support is extreme. This gives a finite exhaustive check without a continuous optimizer. The additional freedom of the independent problem matters already at $m=2$.
+\page{11 \quad Numerical and exact checks}
+\includegraphics[width=\linewidth]{exchange.png}
+
+\textbf{A.} Two admissible limiting profiles, with tails outside the plot. \textbf{B.} Exhaustive finite optima of the dimensionless exchange. Horizontal lines show $C_0$ and the independent trial value, not an extrapolation of the finite data.
+
+\subt{A lower bound with a controlled tail}
+Use the ordered pair on page 8 and truncate each to $|j|\le R$ without rescaling. The omitted norm of each is exactly one minus its retained mass. Because the kernel entries have magnitude one, if the two retained masses are $a,b$, the error is at most $1-ab$. The accompanying fixed-point interval computation at $R=524288$ yields
+\[
+ 0.26415<J(p^{(0)},p^{(1/6)})<0.26416 .
+\]
+The check uses the full truncated sign sum, including its constant term since the truncated alternating total need not vanish. The infinite-lattice approximation proof is essential. The truncations alone generally violate the exact zeros.
+
+\subt{Physical context}
+The phase model and braided exchange are established results \cite{K,B}. Li et al.~\cite{L} investigate high-order scattering zeros. Our objective concerns individual radiative decay and the coherent exchange between two emitters with independently chosen nonnegative amplitudes. We have not identified a sharp inequality for that bilinear objective.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{K} A. Frisk Kockum, G. Johansson and F. Nori, \emph{Decoherence-free interaction between giant atoms in waveguide QED}, \href{https://arxiv.org/abs/1711.08863v1}{arXiv:1711.08863v1}, Eq.~(2) and supplement.
+\bibitem{B} B. Kannan et al., \emph{Waveguide Quantum Electrodynamics with Giant Superconducting Artificial Atoms}, \href{https://arxiv.org/abs/1912.12233v3}{arXiv:1912.12233v3}.
+\bibitem{L} M. Li, H. Z. Shen, H. D. Liu and G. Wang, \emph{Giant-Atom-Induced High-Order Output Zeros in a Coupled-Cavity Array}, \href{https://arxiv.org/abs/2609.21560v2}{arXiv:2609.21560v2}.
+\end{thebibliography}
+\endgroup
+\page{12 \quad An independent evaluation of the pair}
+For $0<\theta<2\pi/3$ put $z=\ee^{\ii\theta}$, $\omega=\ee^{2\pi\ii/3}$ and
+\[
+ a=1-\omega,\qquad b=1-\omega^2,\qquad c_t(z)=(1-t)z+tz^{-2}.
+\]
+If $Z$ denotes the contribution from residue class two at $\theta$, the zero of the Fourier series at $\theta+2\pi/3$ gives
+\[
+ 0=\tfrac13+\tfrac{\omega}3 c_t(z)+\omega^2 Z,\qquad
+ \widehat p^{(t)}(\theta)=\tfrac13(a+b c_t(z)).
+\]
+On negative angles use conjugation. This reconstruction requires no truncation of the sequences.
+
+By the multiplier on page 4 and Parseval,
+\[
+ J(p^{(0)},p^{(1/6)})=\frac1\pi\Re\int_1^\omega
+ \frac{2(a+bz)(b+a(5z^{-1}+z^2)/6)}
+ {9\ii z(1+z)}\,\dd z ,
+\]
+along the counterclockwise short arc. The rational integrand has the partial fractions
+\[
+ -\frac{\ii z}9+\frac{-\sqrt3+\ii}{18}+
+ \frac{\sqrt3+5\ii}{9(z+1)}
+ +\frac{5\sqrt3-17\ii}{18z}-\frac{5(\sqrt3+\ii)}{18z^2}.
+\]
+Along the arc the change in $\log z$ is $2\pi\ii/3$ and that in $\log(1+z)$ is $\pi\ii/3-\log 2$. Integrating therefore gives
+\[
+ \boxed{\displaystyle
+ J(p^{(0)},p^{(1/6)})=
+ \frac{16\pi-\sqrt3(9+4\log2)}{36\pi}
+ =0.2641508795420\ldots .}
+\]
+This is an explicit lower bound. There is no argument here that this particular pair is optimal.
+
+\subt{Verification scope}
+The direct finite search uses integer weights and exact objective comparisons for $1\le m\le7$. Another computation inspects all supports of size $m+1$ via signed minors and evaluates the original sine kernel in floating point. For the limiting example the fixed-point bounds on page 11 and a separate quadrature of the Fourier integral agree. These checks do not certify the limit passage or sharp identical-profile inequality, which rely on the preceding proofs.
+\end{document}
